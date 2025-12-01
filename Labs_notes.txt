@@ -1,0 +1,34 @@
+- Windows Search -> Services -> SQLEXPRESS (Rinning)
+
+- Open Sql Manager -> Connection or Connect Object
+	- Open file for the query code
+	- Excute Create database , use databaseName
+	- Before excute any code make sure of use !!
+
+
+- Open VS :
+	- Add sql server -> Local -> Choose your device -> Optional/Trust -> Choose your database name
+	- see properties -> Connection String
+	- Coding :
+		- namespace must be projectName
+		- DBManager.cs :
+			- must have connection string, delete trust ....
+		- Controller.cs :
+			- must have DBmanager db && db = new DBManager()
+			- returnType function () {string query= , return db.}
+			- terminateConnection() {db. and this.close}
+			- TAKE CARE OF INSERT AND NOT NULL IN DATABASE
+				- BETTER USE INSERT INTO ---(--,--,--) VALUES(--,--,--)
+			- sql istself not casesensetive, but names are 
+			- public funtionType .....
+				- DataTable Type	
+			- In Join, you may not need {}
+			- string? Fname = String.IsNullOrWhiteSpace(FNAMEINSERT.Text) ? "NULL" : "'" + FNAMEINSERT.Text + "'";
+				- if(Fname is "NULL")
+			- int Dvalue = 0;
+				if(int.TryParse(--.Text,out value)) {} else {}
+		- form.cs
+			- must have controller too as above
+			- .ToString() , Int16.parse()
+			- return (int)Excute, double only with that shit
+- In Sql : 
