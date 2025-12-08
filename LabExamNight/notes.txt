@@ -1,0 +1,72 @@
+            int PID = 0;
+            if(int.TryParse(textBoxPID.Text , out PID)) ,
+            {
+
+            } else
+            {
+                MessageBox.Show("PID Can't be string or null");
+                return;
+            } (Only Text Boxes)
+---------------------------------------------------
+            string PTitle = string.IsNullOrWhiteSpace(textBoxPTitle.Text) ? "Null" : "'" + textBoxPTitle.Text + "'";
+            if(PTitle is "Null")
+            {
+                MessageBox.Show("PTitle Can't be empty");
+                return;
+            }
+-----------------------------------------------------
+            int? jounralId = null;
+            if(comboBoxJournalID.SelectedValue != null)
+            {
+                int temp = -1;
+                if (int.TryParse(comboBoxJournalID.SelectedValue.ToString(), out temp))
+                {
+                    jounralId = temp;
+                }
+            }
+            int n = cm.insertPaper(PID, PTitle, jounralId);
+            MessageBox.Show(n > 0 ? "Done Successfully" : "Failure");
+            return;
+
+        public int insertPaper(int PID , string PTitle , int? JounralID)
+        {
+            string query = "";
+            if(JounralID == -1 || JounralID == null)
+            {
+                query = $"INSERT INTO Paper(PID,PTitle) VALUES({PID}, {PTitle})"; !!!!!!!!!!!!
+            } else
+            {
+                query = $"INSERT INTO Paper VALUES({PID}, {PTitle}, {JounralID})";
+            }
+            return dbMan.ExecuteNonQuery(query);
+        }
+-------------------------------------------------
+            DataTable dt = cm.getAuthorPapers();
+
+            comboBoxAuthors.DataSource = dt;
+            comboBoxAuthors.DisplayMember = "AName";
+            comboBoxAuthors.ValueMember = "AID";
+            comboBoxJournalID.SelectedIndex = -1; <-------- if nullable
+           change selected value -> if( index== -1 or value== null) return;
+------------------------------------------------------------
+            DataTable dtt = cm.getAllPapersss();
+            dataGridViewAllPapers.DataSource = dtt;
+            dataGridViewAllPapers.Refresh();
+
+--------------------------------------------
+            int n = cm.insertAuther(AID,Aname);
+
+            if(n > 0)
+            {
+                MessageBox.Show("Added Author Done");
+                return;
+            } else
+            {
+                MessageBox.Show("Fail in adding author");
+                return;
+            }
+
+----------------------------------------------------------
+- 3 forms and and controller shit in the 3, Form1 f = new Form1(), f.Show()
+----------------------------------------------------------
+comboBox.SelectedValue = cm.func() <--- excute scaler with select (return object)
